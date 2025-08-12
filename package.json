@@ -1,0 +1,21 @@
+{
+  "name": "api-express-backend",
+  "version": "1.0.0",
+  "description": "api express backand",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+  "dev": "node --watch src/server.js"
+  },
+  "keywords": [
+    "node",
+    "express",
+    "zod",
+    "prisma"
+  ],
+  "author": "YAGO MARTINS",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
