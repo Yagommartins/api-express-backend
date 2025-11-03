@@ -5,7 +5,7 @@
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",
-  "dev": "node --watch src/server.js"
+    "dev": "node --watch src/server.js"
   },
   "keywords": [
     "node",
@@ -16,6 +16,11 @@
   "author": "YAGO MARTINS",
   "license": "ISC",
   "dependencies": {
+    "@prisma/client": "^6.15.0",
+    "bcrypt": "^6.0.0",
     "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "prisma": "^6.15.0"
   }
 }
