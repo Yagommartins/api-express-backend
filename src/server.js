@@ -1,50 +1,18 @@
 import express from 'express'
+import profileRouter from './routers/profileRouter.js'
+import productRouter from './routers/productRouter.js'
+import supplierRouter from './routers/supplierRouter.js'  
 
 const app = express()
 const port = 3333
 
-app.use(express.json()) //
+app.use(express.json()) // Converter o Json que chegou na requisição em um objeto js e vai salvar em req.body
 
-app.put('/profile', (req, res) => {
-  const dados = req.body
-  res.json({
-    message: 'Usuario criado com sucesso!',
-    profile: dados
-  })
-})
-
-app.get('/', (req, res) => {
-  console.log('Foi feito um GET na raiz/')
-  res.json({message: 'Ola mundo JSON!'})
-})
-
-app.get('/', (req, res) => {
-  console.log('Foi feito um GET no produto/')
-  res.json({produto: 'PC Game'})
-})
-
-app.post('/produto', (req, res) => {
-  console.log('Foi feito um GET no produto/')
-  res.json({produto: 'PC Game'})
-})
-
-app.post('/profile', (req, res) => {
-  console.log('usuario editado com sucesso/')
-  res.json({produto: 'PC Game'})
-})
-
-app.put('/profile', (req, res) => {
- //pegar dados do usuário
-  res.json({message: 'usuario criado com sucesso'})
-})
-
-app.delete('/profile', (req, res) => {
- //apagar dados do usuário
-  res.json({message: 'usuario apagado com sucesso'})
-})
-
-
+app.use('/auth')
+app.use('/profile', profileRouter)
+app.use('/product', productRouter)
+app.use('/supplier', supplierRouter)
 
 app.listen(port, () => {
-  console.log(`API Rodando em http://localhost:${port}`)
+  console.log(`API Rodando em http://localhost:${port}`)  
 })
